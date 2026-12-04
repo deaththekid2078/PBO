@@ -1,6 +1,6 @@
 package src.Pertemuan_10.Kuis;
 
-class Dog extends Animal 
+class Dog extends Animal // Sub-Class 2
 {
     private String ras;
 
@@ -20,7 +20,7 @@ class Dog extends Animal
         this.ras = ras;
     }
 
-    private String getDeskripsiFisik() 
+    private String getDeskripsiFisik()
     {
         return "Mamalia darat dengan indra penciuman dan pendengaran yang sangat sensitif serta struktur rahang yang kuat.";
     }
@@ -29,6 +29,6 @@ class Dog extends Animal
     public void tampilkanDeskripsi() 
     {
         System.out.println("[Anjing - Ras " + ras + "] " + getIdentitasDasar());
-        System.out.println("Deskripsi: " + getDeskripsiFisik());
+        System.out.println("Deskripsi: " + getDeskripsiFisik() + "\n");
     }
 }

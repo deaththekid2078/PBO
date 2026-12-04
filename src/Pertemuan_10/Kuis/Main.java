@@ -35,22 +35,24 @@ public class Main
             System.out.print("Ras: ");
             String ras = scanner.nextLine();
 
-            if (pilihan == 1) 
+            switch (pilihan) 
             {
-                daftar[i] = new Cat(nama, umur, habitat, ras);
-            } 
-            else if (pilihan == 2) 
-            {
-                daftar[i] = new Dog(nama, umur, habitat, ras);
-            } 
-            else if (pilihan == 3) 
-            {
-                daftar[i] = new Fish(nama, umur, habitat, ras);
-            } 
-            else 
-            {
-                System.out.println("Pilihan tidak valid, default diisi sebagai Hewan umum.");
-                daftar[i] = new Animal(nama, umur, habitat);
+                case 1:
+                    daftar[i] = new Cat(nama, umur, habitat, ras);
+                break;
+
+                case 2:
+                    daftar[i] = new Dog(nama, umur, habitat, ras);
+                break;
+
+                case 3: 
+                    daftar[i] = new Fish(nama, umur, habitat, ras);
+                break;
+
+                case 4: 
+                    System.out.println("Pilihan tidak valid, default diisi");
+                    daftar[i] = new Animal(nama, umur, habitat);
+                break;
             }
         }
 

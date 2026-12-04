@@ -1,6 +1,6 @@
 package src.Pertemuan_10.Kuis;
 
-class Fish extends Animal 
+class Fish extends Animal // Sub-Class 3
 {
     private String ras;
 
@@ -29,6 +29,6 @@ class Fish extends Animal
     public void tampilkanDeskripsi() 
     {
         System.out.println("[Ikan - Ras " + ras + "] " + getIdentitasDasar());
-        System.out.println("Deskripsi: " + getDeskripsiFisik());
+        System.out.println("Deskripsi: " + getDeskripsiFisik() + "\n");
     }
 }
