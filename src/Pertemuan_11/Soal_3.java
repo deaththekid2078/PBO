@@ -7,6 +7,7 @@ public class Soal_3
     public static void main(String[] args) 
     {
         Scanner sc = new Scanner(System.in);
+
         while (true) 
         {
             try 
@@ -32,6 +33,7 @@ public class Soal_3
                 break;
             }
         }
+        
         sc.close();
     }
 }

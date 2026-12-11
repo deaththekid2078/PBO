@@ -5,6 +5,7 @@ public class Soal_1
     public static void main(String[] args) 
     {
         int[] angka = {10, 20, 30};
+        
         try 
         {
             System.out.println("A"); 

@@ -1,5 +1,4 @@
 package src.Pertemuan_11;
-
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -43,6 +42,7 @@ public class Soal_5
                 System.out.println("--- Proses pengecekan selesai ---\n");
             }
         }
+        
         scanner.close();
     }
 }
