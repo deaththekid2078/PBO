@@ -1,4 +1,4 @@
-package src.Pertemuan_2.Kuis;
+package src.Pertemuan_02.Kuis;
 
 import java.util.Scanner;
 
