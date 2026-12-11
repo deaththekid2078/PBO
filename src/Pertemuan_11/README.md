@@ -8,7 +8,7 @@ Berisi penyelesaian dan penjelasan dari 5 soal latihan mengenai konsep *Exceptio
 
 ## Kode Program Java
 ```java
-public class Soall
+public class Soal1
 {
     public static void main(String[] args) 
     {
