@@ -6,6 +6,31 @@ Dokumentasi ini berisi penyelesaian dan penjelasan dari 5 soal latihan mengenai 
 
 ## Soal 1: Tebak Output (try, catch, finally)
 
+## Kode Program Java
+```java
+public class Soall
+{
+    public static void main(String[] args) 
+    {
+        int[] angka (10, 20, 30);
+        try 
+        {
+            System.out.println(angka[3]);
+            System.out.println("A"); System.out.println("8"); 
+        } 
+        catch (ArrayIndexOutOfBoundsException e) 
+        { 
+            System.out.println("C"); 
+        } 
+        finally 
+        { 
+            System.out.println("D"); 
+        } 
+        System.out.println("E");
+    }
+}
+```
+
 ### Output Program
 ```text
 A
@@ -38,6 +63,29 @@ E
 
 ## Soal 3: Cari dan Perbaiki Bug (Debugging)
 
+## Kode Program Java
+```java
+Scanner sc new Scanner(System.in);
+while (true) 
+{
+    try 
+    {
+        System.out.print("Masukkan umur: ");
+        int umur sc.nextInt();
+        System.out.println("Umur: " + umur);
+        break;
+    } 
+    catch (Exception e) 
+    {
+        System.out.println("Terjadi error lain.");
+    } 
+    catch (InputMismatchException e) 
+    { 
+        System.out.println("Harus berupa angka!");
+    }
+}
+```
+
 ### 1. Urutan Blok `catch` Terbalik (Error Kompilasi)
 * **Penyebab:** Blok `catch (Exception e)` diletakkan sebelum `catch (InputMismatchException e)`. Di Java, `Exception` adalah induk (*superclass*) dari `InputMismatchException`. Jika `Exception` diletakkan lebih dulu, semua *error* akan langsung tertangkap olehnya, sehingga blok `InputMismatchException` di bawahnya menjadi *unreachable code* (kode yang tidak akan pernah dieksekusi) dan menyebabkan gagal kompilasi.
 
@@ -57,30 +105,44 @@ public class Main
     public static void main(String[] args) 
     {
         Scanner sc = new Scanner(System.in);
-        
         while (true) 
         {
             try 
             {
                 System.out.print("Masukkan umur: ");
                 int umur = sc.nextInt();
+                if (umur <= 0) 
+                {
+                    System.out.println("Umur harus lebih dari 0!");
+                    continue;
+                }
                 System.out.println("Umur: " + umur);
-                break; // Keluar dari loop jika input valid
+                break;
             } 
             catch (InputMismatchException e) 
             {
                 System.out.println("Harus berupa angka!");
-                sc.nextLine(); // Membersihkan buffer Scanner agar tidak infinite loop
-            }
+                sc.nextLine();
+            } 
             catch (Exception e) 
             {
-                System.out.println("Terjadi error lain.");
-                sc.nextLine();
+                System.out.println("Terjadi error lain: " + e.getMessage());
+                break;
             }
         }
         sc.close();
     }
 }
+```
+
+### Output Program
+```text
+Masukkan umur: dua puluh
+Harus berupa angka!
+Masukkan umur: -5
+Umur harus lebih dari 0!
+Masukkan umur: 20
+Umur: 20
 ```
 
 ---
@@ -198,7 +260,7 @@ public class PembagianAman
 }
 ```
 
-### Contoh Output Saat Dijalankan
+### Output Program
 ```text
 Masukkan bilangan bulat pertama (a): abc
 Error: Input harus berupa bilangan bulat! Silakan coba lagi.
