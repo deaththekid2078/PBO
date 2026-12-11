@@ -4,7 +4,7 @@ Dokumentasi ini berisi penyelesaian dan penjelasan dari 5 soal latihan mengenai 
 
 ---
 
-## Soal 1: Analisis Output dan Alur Eksekusi `try-catch`
+## Soal 1: Tebak Output (try, catch, finally)
 
 ### Output Program
 ```text
@@ -36,7 +36,7 @@ E
 
 ---
 
-## Soal 3: Analisis Error dan Perbaikan Kode
+## Soal 3: Cari dan Perbaiki Bug (Debugging)
 
 ### 1. Urutan Blok `catch` Terbalik (Error Kompilasi)
 * **Penyebab:** Blok `catch (Exception e)` diletakkan sebelum `catch (InputMismatchException e)`. Di Java, `Exception` adalah induk (*superclass*) dari `InputMismatchException`. Jika `Exception` diletakkan lebih dulu, semua *error* akan langsung tertangkap olehnya, sehingga blok `InputMismatchException` di bawahnya menjadi *unreachable code* (kode yang tidak akan pernah dieksekusi) dan menyebabkan gagal kompilasi.
@@ -52,25 +52,32 @@ Balik urutan blok `catch` (dari yang paling spesifik ke paling umum) dan tambahk
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class Main {
-    public static void main(String[] args) {
+public class Main 
+{
+    public static void main(String[] args) 
+    {
         Scanner sc = new Scanner(System.in);
         
-        while (true) {
-            try {
+        while (true) 
+        {
+            try 
+            {
                 System.out.print("Masukkan umur: ");
                 int umur = sc.nextInt();
                 System.out.println("Umur: " + umur);
                 break; // Keluar dari loop jika input valid
-            } catch (InputMismatchException e) {
+            } 
+            catch (InputMismatchException e) 
+            {
                 System.out.println("Harus berupa angka!");
                 sc.nextLine(); // Membersihkan buffer Scanner agar tidak infinite loop
-            } catch (Exception e) {
+            }
+            catch (Exception e) 
+            {
                 System.out.println("Terjadi error lain.");
                 sc.nextLine();
             }
         }
-        
         sc.close();
     }
 }
@@ -87,26 +94,37 @@ public class Main {
 
 ### Kode Program Java
 ```java
-public class LatihanException {
+public class LatihanException 
+{
     // Method dengan deklarasi 'throws Exception'
-    public static void tarikSaldo(int saldo, int jumlah) throws Exception {
-        if (jumlah <= 0) {
+    public static void tarikSaldo(int saldo, int jumlah) throws Exception 
+    {
+        if (jumlah <= 0) 
+        {
             // Melempar exception jika jumlah penarikan <= 0
             throw new Exception("Jumlah penarikan harus lebih dari 0");
-        } else if (jumlah > saldo) {
+        } 
+        else if (jumlah > saldo) 
+        {
             // Melempar exception jika jumlah penarikan melebihi saldo
             throw new Exception("Saldo tidak mencukupi");
-        } else {
+        } 
+        else 
+        {
             // Jika valid, tampilkan sisa saldo
             System.out.println("Penarikan berhasil. Sisa saldo: " + (saldo - jumlah));
         }
     }
 
-    public static void main(String[] args) {
-        try {
+    public static void main(String[] args) 
+    {
+        try 
+        {
             // Menguji dengan kasus gagal sesuai instruksi soal
             tarikSaldo(50000, 100000);
-        } catch (Exception e) {
+        }
+        catch (Exception e) 
+        {
             // Menampilkan pesan error dari exception yang dilempar
             System.out.println("Error: " + e.getMessage());
         }
@@ -135,12 +153,16 @@ Error: Saldo tidak mencukupi
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class PembagianAman {
-    public static void main(String[] args) {
+public class PembagianAman 
+{
+    public static void main(String[] args) 
+    {
         Scanner scanner = new Scanner(System.in);
 
-        while (true) {
-            try {
+        while (true) 
+        {
+            try 
+            {
                 System.out.print("Masukkan bilangan bulat pertama (a): ");
                 int a = scanner.nextInt();
 
@@ -153,19 +175,24 @@ public class PembagianAman {
                 // Keluar dari perulangan jika pembagian berhasil
                 break;
 
-            } catch (InputMismatchException e) {
+            } 
+            catch (InputMismatchException e) 
+            {
                 System.out.println("Error: Input harus berupa bilangan bulat! Silakan coba lagi.");
                 // Membersihkan buffer scanner agar tidak terjadi infinite loop
                 scanner.nextLine();
 
-            } catch (ArithmeticException e) {
+            } 
+            catch (ArithmeticException e) 
+            {
                 System.out.println("Error: Bilangan kedua (b) tidak boleh bernilai 0! Silakan coba lagi.");
 
-            } finally {
+            } 
+            finally 
+            {
                 System.out.println("--- Proses pengecekan selesai ---\n");
             }
         }
-
         scanner.close();
     }
 }
