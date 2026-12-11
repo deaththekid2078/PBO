@@ -12,11 +12,12 @@ public class Soall
 {
     public static void main(String[] args) 
     {
-        int[] angka (10, 20, 30);
+        int[] angka = {10, 20, 30};
         try 
         {
+            System.out.println("A"); 
             System.out.println(angka[3]);
-            System.out.println("A"); System.out.println("8"); 
+            System.out.println("B"); 
         } 
         catch (ArrayIndexOutOfBoundsException e) 
         { 
@@ -201,7 +202,7 @@ Error: Saldo tidak mencukupi
 
 ---
 
-## Soal 5: Program Pembagian Aman (`try-catch-finally`)
+## Soal 5: Praktik Ngoding (multi-catch + loop + finally)
 
 ### Penjelasan Logika Program
 * **Perulangan `while (true)`:** Digunakan agar program terus meminta input ulang dari pengguna selama terjadi kesalahan (*exception*). Perulangan hanya akan berhenti menggunakan perintah `break` jika pembagian berhasil dilakukan tanpa *error*.
