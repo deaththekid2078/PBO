@@ -1,6 +1,6 @@
 # Jawaban Latihan Exception Handling Java
 
-Dokumentasi ini berisi penyelesaian dan penjelasan dari 5 soal latihan mengenai konsep *Exception Handling* dalam bahasa pemrograman Java.
+Berisi penyelesaian dan penjelasan dari 5 soal latihan mengenai konsep *Exception Handling* dalam bahasa pemrograman Java.
 
 ---
 
