@@ -41,7 +41,7 @@ E
 ```
 
 ### Status Baris B
-**Tidak ikut tercetak.**
+**Tidak tercetak.**
 
 ### Alasan
 * Array `angka` dideklarasikan dengan panjang 3 elemen (`10, 20, 30`), sehingga indeks yang valid hanyalah `0`, `1`, dan `2`.
@@ -57,7 +57,7 @@ E
 | :--- | :--- | :--- |
 | `int hasil = 15 / 0;` | `ArithmeticException` | Terjadi karena operasi pembagian bilangan bulat (*int*) dengan `0` tidak terdefinisi dalam matematika maupun Java. |
 | `String nama = null;`<br>`System.out.println(nama.length());` | `NullPointerException` | Terjadi karena program mencoba memanggil metode `.length()` pada variabel referensi (`nama`) yang bernilai `null`. |
-| `int nilai = Integer.parseInt("sepuluh");` | `NumberFormatException` | Terjadi karena metode `Integer.parseInt()` gagal mengubah string `"sepuluh"` menjadi tipe data numerik (`int`), sebab isinya berupa huruf, bukan format angka yang valid seperti `10`. |
+| `int nilai = Integer.parseInt("sepuluh");` | `NumberFormatException` | Terjadi karena metode `Integer.parseInt()` gagal mengubah string `sepuluh` menjadi tipe data numerik (`int`), sebab isinya berupa huruf, bukan format angka yang valid seperti `10`. |
 | `int[] data = {1, 2};`<br>`System.out.println(data[5]);` | `ArrayIndexOutOfBoundsException` | Terjadi karena program mencoba mengakses indeks array ke-5, padahal panjang array `data` hanya 2 elemen. |
 
 ---
@@ -91,7 +91,7 @@ while (true)
 * **Penyebab:** Blok `catch (Exception e)` diletakkan sebelum `catch (InputMismatchException e)`. Di Java, `Exception` adalah induk (*superclass*) dari `InputMismatchException`. Jika `Exception` diletakkan lebih dulu, semua *error* akan langsung tertangkap olehnya, sehingga blok `InputMismatchException` di bawahnya tidak akan pernah dieksekusi dan menyebabkan gagal kompilasi.
 
 ### 2. Terjadi *Infinite Loop* (Perulangan Tanpa Henti) saat Input Salah
-* **Penyebab:** Ketika pengguna memasukkan karakter selain angka (misalnya huruf), metode `sc.nextInt()` akan melemparkan `InputMismatchException` tanpa menghapus input yang salah tersebut dari *buffer* `Scanner`. Akibatnya, pada iterasi `while (true)` berikutnya, `sc.nextInt()` akan terus membaca input salah yang sama berulang kali tanpa meminta input baru dari pengguna.
+* **Penyebab:** Ketika memasukkan karakter selain angka (misalnya huruf), metode `sc.nextInt()` akan melemparkan `InputMismatchException` tanpa menghapus input yang salah tersebut dari *buffer* `Scanner`. Akibatnya, pada iterasi `while (true)` berikutnya, `sc.nextInt()` akan terus membaca input salah yang sama berulang kali tanpa meminta input baru.
 
 ### Perbaikan
 Balik urutan blok `catch` dan menambahkan `sc.nextLine()` di dalam blok `catch` untuk membersihkan *buffer* `Scanner`.
@@ -205,10 +205,10 @@ Error: Saldo tidak mencukupi
 ## Soal 5: Praktik Ngoding (multi-catch + loop + finally)
 
 ### Penjelasan Logika Program
-* **Perulangan `while (true)`:** Digunakan agar program terus meminta input ulang dari pengguna selama terjadi kesalahan (*exception*). Perulangan hanya akan berhenti menggunakan perintah `break` jika pembagian berhasil dilakukan tanpa *error*.
+* **Perulangan `while (true)`:** Digunakan agar program terus meminta input ulang selama terjadi kesalahan (*exception*). Perulangan hanya akan berhenti menggunakan perintah `break` jika pembagian berhasil dilakukan tanpa *error*.
 * **Blok `try`:** Berisi proses pembacaan dua bilangan bulat (`a` dan `b`) menggunakan `Scanner`, diikuti dengan operasi pembagian `a / b` dan menampilkan hasilnya.
-* **Penanganan `InputMismatchException`:** Menangkap *error* jika pengguna memasukkan karakter selain bilangan bulat (misalnya huruf atau simbol). Pada blok `catch` ini, dipanggil `scanner.nextLine()` untuk membersihkan *buffer* input yang salah agar tidak terjadi *infinite loop*.
-* **Penanganan `ArithmeticException`:** Menangkap *error* jika pengguna memasukkan angka `0` untuk variabel `b` karena pembagian dengan nol tidak diperbolehkan pada tipe data `int` di Java.
+* **Penanganan `InputMismatchException`:** Menangkap *error* jika memasukkan karakter selain bilangan bulat (misalnya huruf atau simbol). Pada blok `catch` ini, dipanggil `scanner.nextLine()` untuk membersihkan *buffer* input yang salah agar tidak terjadi *infinite loop*.
+* **Penanganan `ArithmeticException`:** Menangkap *error* jika memasukkan angka `0` untuk variabel `b` karena pembagian dengan nol tidak diperbolehkan pada tipe data `int` di Java.
 * **Blok `finally`:** Blok ini akan selalu dieksekusi di setiap akhir percobaan untuk mencetak pesan `--- Proses pengecekan selesai ---`.
 
 ### Kode Program Java
