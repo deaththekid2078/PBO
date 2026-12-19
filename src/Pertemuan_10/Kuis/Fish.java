@@ -1,6 +1,6 @@
 package src.Pertemuan_10.Kuis;
 
-class Fish extends Animal // Sub-Class 3
+public class Fish extends Animal
 {
     private String ras;
 

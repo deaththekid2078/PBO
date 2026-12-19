@@ -2,16 +2,16 @@ package src.Pertemuan_08.Kuis.Soal_2;
 
 public class Fruits 
 {
-    protected String name, color;
+    protected String nama, warna;
 
-    public Fruits(String name, String color) 
+    public Fruits(String nama, String warna) 
     {
-        this.name = name;
-        this.color = color;
+        this.nama = nama;
+        this.warna = warna;
     }
 
-    public String describe() 
+    public String deskripsi() 
     {
-        return "Buah " + name + " berwarna " + color + ".";
+        return "Buah " + nama + " berwarna " + warna + ".";
     }
 }

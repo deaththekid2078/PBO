@@ -8,25 +8,29 @@ Berisi penyelesaian dan penjelasan dari 5 soal latihan mengenai konsep *Exceptio
 
 ## Kode Program Java
 ```java
-public class Soal1
+public class Soal_1
 {
     public static void main(String[] args) 
     {
         int[] angka = {10, 20, 30};
+        
         try 
         {
             System.out.println("A"); 
             System.out.println(angka[3]);
             System.out.println("B"); 
         } 
+
         catch (ArrayIndexOutOfBoundsException e) 
         { 
             System.out.println("C"); 
         } 
+        
         finally 
         { 
             System.out.println("D"); 
         } 
+        
         System.out.println("E");
     }
 }
@@ -67,13 +71,17 @@ E
 ## Kode Program Java
 ```java
 Scanner sc new Scanner(System.in);
+
 while (true) 
 {
     try 
     {
         System.out.print("Masukkan umur: ");
+
         int umur sc.nextInt();
+
         System.out.println("Umur: " + umur);
+
         break;
     } 
     catch (Exception e) 
@@ -101,37 +109,43 @@ Balik urutan blok `catch` dan menambahkan `sc.nextLine()` di dalam blok `catch` 
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class Main 
+public class Soal_3 
 {
     public static void main(String[] args) 
     {
-        Scanner sc = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
+
         while (true) 
         {
             try 
             {
                 System.out.print("Masukkan umur: ");
-                int umur = sc.nextInt();
+                int umur = input.nextInt();
+
                 if (umur <= 0) 
                 {
                     System.out.println("Umur harus lebih dari 0!");
                     continue;
                 }
+
                 System.out.println("Umur: " + umur);
                 break;
             } 
+
             catch (InputMismatchException e) 
             {
                 System.out.println("Harus berupa angka!");
-                sc.nextLine();
+                input.nextLine();
             } 
+            
             catch (Exception e) 
             {
                 System.out.println("Terjadi error lain: " + e.getMessage());
                 break;
             }
         }
-        sc.close();
+        
+        input.close();
     }
 }
 ```
@@ -157,24 +171,23 @@ Umur: 20
 
 ### Kode Program Java
 ```java
-public class LatihanException 
+public class Soal_4 
 {
-    // Method dengan deklarasi 'throws Exception'
     public static void tarikSaldo(int saldo, int jumlah) throws Exception 
     {
         if (jumlah <= 0) 
         {
-            // Melempar exception jika jumlah penarikan <= 0
+
             throw new Exception("Jumlah penarikan harus lebih dari 0");
         } 
+
         else if (jumlah > saldo) 
         {
-            // Melempar exception jika jumlah penarikan melebihi saldo
             throw new Exception("Saldo tidak mencukupi");
         } 
+
         else 
         {
-            // Jika valid, tampilkan sisa saldo
             System.out.println("Penarikan berhasil. Sisa saldo: " + (saldo - jumlah));
         }
     }
@@ -183,12 +196,11 @@ public class LatihanException
     {
         try 
         {
-            // Menguji dengan kasus gagal sesuai instruksi soal
             tarikSaldo(50000, 100000);
         }
+        
         catch (Exception e) 
         {
-            // Menampilkan pesan error dari exception yang dilempar
             System.out.println("Error: " + e.getMessage());
         }
     }
@@ -216,47 +228,45 @@ Error: Saldo tidak mencukupi
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class PembagianAman 
+public class Soal_5 
 {
     public static void main(String[] args) 
     {
-        Scanner scanner = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
 
         while (true) 
         {
             try 
             {
                 System.out.print("Masukkan bilangan bulat pertama (a): ");
-                int a = scanner.nextInt();
+                int a = input.nextInt();
 
                 System.out.print("Masukkan bilangan bulat kedua (b): ");
-                int b = scanner.nextInt();
+                int b = input.nextInt();
 
                 int hasil = a / b;
                 System.out.println("Hasil pembagian a / b = " + hasil);
-
-                // Keluar dari perulangan jika pembagian berhasil
                 break;
-
             } 
+
             catch (InputMismatchException e) 
             {
                 System.out.println("Error: Input harus berupa bilangan bulat! Silakan coba lagi.");
-                // Membersihkan buffer scanner agar tidak terjadi infinite loop
-                scanner.nextLine();
-
+                input.nextLine();
             } 
+
             catch (ArithmeticException e) 
             {
                 System.out.println("Error: Bilangan kedua (b) tidak boleh bernilai 0! Silakan coba lagi.");
-
             } 
+            
             finally 
             {
                 System.out.println("--- Proses pengecekan selesai ---\n");
             }
         }
-        scanner.close();
+        
+        input.close();
     }
 }
 ```

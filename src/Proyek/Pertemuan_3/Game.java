@@ -1,8 +1,7 @@
 package src.Proyek.Pertemuan_3;
-
 import java.util.Scanner;
 
-public class BacklogGame2 
+public class Game 
 {
     // Fungsi tampilan data game
     static void tampilkanData(String judul, int rating, String bintang, String platform) 
@@ -19,7 +18,6 @@ public class BacklogGame2
     public static void main(String[] args) // Fungsi main
     {
         Scanner input = new Scanner(System.in);
-
         String judul;
         int rating, kodePlatform;
         String platform = "";
@@ -30,11 +28,13 @@ public class BacklogGame2
 
         System.out.print("Rating bintang (0-5): "); // Validasi rating
         rating = input.nextInt();
+
         if (rating <= 0) 
         {
             System.out.println("Rating tidak boleh negatif atau nol!");
             return;
         } 
+        
         else if (rating > 5) 
         {
             System.out.println("Rating tidak boleh lebih dari 5!");
@@ -47,6 +47,7 @@ public class BacklogGame2
             {
                 bintang += "*";
             } 
+
             else 
             {
                 bintang += " ";
@@ -66,12 +67,15 @@ public class BacklogGame2
             case 1:
                 platform = "Steam";
                 break;
+
             case 2:
                 platform = "PlayStation";
                 break;
+
             case 3:
                 platform = "Others";
                 break;
+                
             default:
                 System.out.println("Kode platform tidak valid!");
                 return;

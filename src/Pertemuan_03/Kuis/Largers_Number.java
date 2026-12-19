@@ -1,5 +1,4 @@
 package src.Pertemuan_03.Kuis;
-
 import java.util.Scanner;
 
 public class Largers_Number 
@@ -19,15 +18,18 @@ public class Largers_Number
             System.out.println("Bilangan terbesar adalah " + satu);
 
         } 
+
         else if (dua > satu) 
         {
             System.out.println("Bilangan terbesar adalah " + dua);
 
         } 
+
         else 
         {
             System.out.println("Kedua bilangan sama besar.");
         }
+        
         input.close();
     }
 }

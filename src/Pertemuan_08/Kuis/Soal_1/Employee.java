@@ -2,16 +2,16 @@ package src.Pertemuan_08.Kuis.Soal_1;
 
 public class Employee 
 {
-    protected String name, id;
+    protected String nama, id;
 
-    public Employee(String name, String id) 
+    public Employee(String nama, String id) 
     {
-        this.name = name;
+        this.nama = nama;
         this.id = id;
     }
 
-    public String showInfo() 
+    public String informasi() 
     {
-        return "ID: " + id + " | Nama: " + name;
+        return "ID: " + id + " | Nama: " + nama;
     }
 }

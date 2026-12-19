@@ -10,8 +10,8 @@ public class Artist extends Developer
         this.teamSize = teamSize;
     }
 
-    public String leadTeam() 
+    public String tim() 
     {
-        return name + " memimpin tim berisi " + teamSize + " developer.";
+        return nama + " memimpin tim berisi " + teamSize + " developer.";
     }
 }

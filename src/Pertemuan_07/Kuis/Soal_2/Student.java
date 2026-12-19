@@ -1,13 +1,11 @@
 package src.Pertemuan_07.Kuis.Soal_2;
 
-import java.util.Scanner;
-
-class Mahasiswa
+public class Student
 {
     private String nama, nim;
     private int tugas, UTS, UAS;
 
-    public Mahasiswa(String nama, String nim)
+    public Student(String nama, String nim)
     {
         this.nama = nama;
         this.nim = nim;
@@ -27,6 +25,7 @@ class Mahasiswa
         {
             return "Lulus";
         } 
+
         else 
         {
             return "Tidak lulus";
@@ -84,6 +83,7 @@ class Mahasiswa
         {
             System.out.println("Nilai tugas tidak valid!");
         }
+
         else
         {
             this.tugas = tugas;
@@ -96,6 +96,7 @@ class Mahasiswa
         {
             System.out.println("Nilai UTS tidak valid!");
         }
+
         else
         {
             this.UTS = UTS;
@@ -108,55 +109,10 @@ class Mahasiswa
         {
             System.out.println("Nilai UAS tidak valid!");
         }
+        
         else
         {
             this.UAS = UAS;
         }
-    }
-}
-
-public class Quiz2
-{
-    static Scanner input = new Scanner(System.in);
-    static String inputString(String pesan)
-    {
-        System.out.print(pesan);
-        return input.nextLine();
-    }
-
-    static int inputAngka(String pesan)
-    {
-        System.out.print(pesan);
-        int angka = input.nextInt();
-        input.nextLine();
-        return angka;
-    }
-
-    static void tampilkanData(Mahasiswa mahasiswa)
-    {
-        System.out.println("\n============================");
-        System.out.println("===== NILAI MAHASISWA ======");
-        System.out.println("============================");
-        System.out.println("Nama: " + mahasiswa.getNama());
-        System.out.println("NIM: " + mahasiswa.getNim());
-        System.out.println("Nilai Tugas: " + mahasiswa.getTugas());
-        System.out.println("Nilai UTS: " + mahasiswa.getUTS());
-        System.out.println("Nilai UAS: " + mahasiswa.getUAS());
-        System.out.printf("Nilai Akhir: %.2f\n", mahasiswa.nilaiakhir());
-        System.out.println("Status: " + mahasiswa.status());
-        System.out.println("============================\n");
-    }
-
-    public static void main(String[] args)
-    {
-        String nama = inputString("Masukkan Nama: ");
-        String nim = inputString("Masukkan NIM: ");
-        Mahasiswa mahasiswa = new Mahasiswa(nama, nim);
-
-        mahasiswa.setTugas(inputAngka("Masukkan Nilai Tugas: "));
-        mahasiswa.setUTS(inputAngka("Masukkan Nilai UTS: "));
-        mahasiswa.setUAS(inputAngka("Masukkan Nilai UAS: "));
-
-        tampilkanData(mahasiswa);
     }
 }

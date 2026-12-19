@@ -1,12 +1,12 @@
 package src.Pertemuan_10.Kuis;
 
-class Cat extends Animal // Sub-Class 1
+public class Cat extends Animal
 {
     private String ras;
 
     public Cat(String nama, int umur, String habitat, String ras) 
     {
-        super(nama, umur, habitat); // Meneruskan data ke Constructor Animal
+        super(nama, umur, habitat);
         this.ras = ras;
     }
 
@@ -20,12 +20,12 @@ class Cat extends Animal // Sub-Class 1
         this.ras = ras;
     }
 
-    private String getDeskripsiFisik() // Method hanya untuk Class ini
+    private String getDeskripsiFisik()
     {
         return "Mamalia darat berbulu lebat, memiliki cakar yang dapat ditarik, dan penglihatan malam yang tajam.";
     }
 
-    @Override // Mengubah perilaku Method
+    @Override
     public void tampilkanDeskripsi()
     {
         System.out.println("[Kucing - Ras " + ras + "] " + getIdentitasDasar());

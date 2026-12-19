@@ -1,4 +1,4 @@
-package src.Pertemuan_11;
+package src.Pertemuan_11.Kuis.Soal_1;
 
 public class Soal_1
 {
@@ -12,14 +12,17 @@ public class Soal_1
             System.out.println(angka[3]);
             System.out.println("B"); 
         } 
+
         catch (ArrayIndexOutOfBoundsException e) 
         { 
             System.out.println("C"); 
         } 
+        
         finally 
         { 
             System.out.println("D"); 
         } 
+        
         System.out.println("E");
     }
 }

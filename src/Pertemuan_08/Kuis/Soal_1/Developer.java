@@ -2,16 +2,16 @@ package src.Pertemuan_08.Kuis.Soal_1;
 
 public class Developer extends Employee 
 {
-    protected String language;
+    protected String bahasa;
 
-    public Developer(String name, String id, String language) 
+    public Developer(String nama, String id, String bahasa) 
     {
-        super(name, id);
-        this.language = language;
+        super(nama, id);
+        this.bahasa = bahasa;
     }
 
-    public String code() 
+    public String kode() 
     {
-        return name + " menulis kode menggunakan " + language + ".";
+        return nama + " menulis kode menggunakan " + bahasa + ".";
     }
 }

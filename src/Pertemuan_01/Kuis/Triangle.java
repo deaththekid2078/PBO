@@ -1,5 +1,4 @@
 package src.Pertemuan_01.Kuis;
-
 import java.util.Scanner;
 
 public class Triangle 
@@ -10,8 +9,10 @@ public class Triangle
 
         System.out.print("Masukkan alas: ");
         double alas = input.nextDouble();
+
         System.out.print("Masukkan tinggi: ");
         double tinggi = input.nextDouble();
+        
         double segitiga = 0.5 * alas * tinggi;
         System.out.println("Luas segitiga: " + segitiga);
 

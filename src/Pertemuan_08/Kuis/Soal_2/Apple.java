@@ -2,16 +2,16 @@ package src.Pertemuan_08.Kuis.Soal_2;
 
 public class Apple extends Fruits 
 {
-    private String variety;
+    private String variasi;
 
-    public Apple(String name, String color, String variety) 
+    public Apple(String nama, String warna, String variasi) 
     {
-        super(name, color);
-        this.variety = variety;
+        super(nama, warna);
+        this.variasi = variasi;
     }
 
-    public String taste() 
+    public String rasa() 
     {
-        return name + " variasi " + variety + " rasanya manis dan renyah.";
+        return nama + " variasi " + variasi + " rasanya manis dan renyah.";
     }
 }

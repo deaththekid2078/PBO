@@ -1,5 +1,4 @@
 package src.Pertemuan_01.Kuis;
-
 import java.util.Scanner;
 
 public class Circle 
@@ -10,6 +9,7 @@ public class Circle
                 
         System.out.print("Masukkan jari jari: ");
         double jari = input.nextDouble();
+
         double lingkaran = 2 * Math.PI * jari;
         System.out.println("Keliling lingkaran: " + lingkaran);
 

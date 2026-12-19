@@ -1,5 +1,4 @@
 package src.Pertemuan_01.Kuis;
-
 import java.util.Scanner;
 
 public class Rectangle 
@@ -10,8 +9,10 @@ public class Rectangle
 
         System.out.print("Masukkan panjang: ");
         double panjang = input.nextDouble();
+
         System.out.print("Masukkan lebar: ");
         double lebar = input.nextDouble();
+
         double persegipanjang = panjang * lebar;
         System.out.println("Luas persegi panjang: " + persegipanjang);
 

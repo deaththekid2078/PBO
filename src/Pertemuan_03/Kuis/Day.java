@@ -1,5 +1,4 @@
 package src.Pertemuan_03.Kuis;
-
 import java.util.Scanner;
 
 public class Day 
@@ -15,43 +14,43 @@ public class Day
         System.out.println("5. Kamis");
         System.out.println("6. Jumat");
         System.out.println("7. Sabtu");
-
         System.out.print("Masukkan kode hari: ");
         int hari = input.nextInt();
 
         switch (hari) 
         {
-            case 0:
+            case 1:
                 System.out.println("Hari: Minggu");
                 break;
 
-            case 1:
+            case 2:
                 System.out.println("Hari: Senin");
                 break;
 
-            case 2:
+            case 3:
                 System.out.println("Hari: Selasa");
                 break;
 
-            case 3:
+            case 4:
                 System.out.println("Hari: Rabu");
                 break;
 
-            case 4:
+            case 5:
                 System.out.println("Hari: Kamis");
                 break;
 
-            case 5:
+            case 6:
                 System.out.println("Hari: Jumat");
                 break;
 
-            case 6:
+            case 7:
                 System.out.println("Hari: Sabtu");
                 break;
 
             default:
                 System.out.println("Kode hari tidak valid.");
         }
+        
         input.close();
     }
 }

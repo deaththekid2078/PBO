@@ -2,16 +2,16 @@ package src.Pertemuan_08.Kuis.Soal_2;
 
 public class Lemon extends Fruits 
 {
-    private String acidityLevel;
+    private String rasaAsam;
 
-    public Lemon(String name, String color, String acidityLevel) 
+    public Lemon(String nama, String warna, String rasaAsam) 
     {
-        super(name, color);
-        this.acidityLevel = acidityLevel;
+        super(nama, warna);
+        this.rasaAsam = rasaAsam;
     }
 
-    public String taste() 
+    public String rasa() 
     {
-        return name + " memiliki tingkat keasaman " + acidityLevel + ".";
+        return nama + " memiliki tingkat keasaman " + rasaAsam + ".";
     }
 }
